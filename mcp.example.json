@@ -1,7 +1,13 @@
 {
   "mcpServers": {
     "agent2api": {
-      "command": "<仓库目录>/run-desktop.sh",
+      "command": "python3",
+      "args": ["<仓库目录>/server.py"],
+      "env": {
+        "A2A_BASE": "http://127.0.0.1:3065",
+        "A2A_API_KEY": "你的网关 Key",
+        "A2A_ALLOW_WRITES": "0"
+      },
       "timeout": 60
     }
   }

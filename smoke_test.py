@@ -14,10 +14,9 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-# 优先用 run-desktop.sh：环境变量（key、开关）都集中在那里，别再重复传一遍
-LAUNCHER = os.path.join(HERE, "run-desktop.sh")
 SERVER = os.path.join(HERE, "server.py")
-CMD = [LAUNCHER] if os.access(LAUNCHER, os.X_OK) else [sys.executable, SERVER]
+# 直接起 server.py，环境变量从当前 shell 继承（用法见 README：A2A_API_KEY=… python3 smoke_test.py）
+CMD = [sys.executable, SERVER]
 
 READ_CALLS = [
     ("a2a_list_accounts", {}),
